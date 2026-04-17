@@ -1,0 +1,8 @@
+__pycache__/
+*.vvp
+*.vcd
+*.csv
+*.zip
+.DS_Store
+*.log
+docker_data/
