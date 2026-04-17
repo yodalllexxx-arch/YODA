@@ -1,30 +1,21 @@
 # 🛰️ AURA-AI: FPGA-Accelerated Mine Detection System
 
-**AURA-AI** (Advanced Unmanned Radio Anomaly AI) is a hardware-software complex designed for detecting underground objects and anomalies using **SDR (Software Defined Radio)** and **FPGA** technology.
+**AURA-AI** is a high-performance anomaly detection suite utilizing **SDR (BladeRF 2.0)** and **FPGA** acceleration to identify buried objects in real-time.
+
+![Detection Graph](docs/detection_graph.png)
 
 ## 🚀 Key Features
-* **Hardware DSP:** Built-in FPGA (Cyclone V) quadratic power detector for real-time signal processing.
-* **AI Classification:** Random Forest model for signal signature classification (distinguishing mines from metallic debris).
-* **Geo-Tagging:** Automatic GPS coordinate logging upon anomaly detection.
-* **SDR Integration:** Native support for BladeRF 2.0 Micro.
+* **Hardware DSP:** FPGA-based ^2 + Q^2$ power calculation (Cyclone V).
+* **AI Classification:** Machine Learning (Random Forest) to filter noise from actual targets.
+* **Geo-Tagging:** Real-time GPS logging for EOD (Explosive Ordnance Disposal) teams.
 
 ## 🛠 Tech Stack
-* **HDL:** Verilog (Quartus Prime / Icarus Verilog)
-* **AI/ML:** Python 3.13, Scikit-learn, NumPy, Pandas
-* **Infrastructure:** Docker (Quartus-lite build environment)
+- **HDL:** Verilog
+- **ML:** Python 3.13 (Scikit-learn, NumPy)
+- **Radio:** BladeRF 2.0 Micro
 
-## 📡 How it Works
-1. **[FPGA]** Captures I/Q samples -> Calculates ^2 + Q^2$ -> High-speed threshold trigger.
-2. **[Python]** Receives trigger -> Extracts spectral features.
-3. **[ML Model]** Classifies signal with confidence score.
-4. **[Mission Control]** Logs coordinates and generates a heat map for sappers.
-
-## 🚧 Project Status
-Active prototyping phase.
-- [x] FPGA DSP core development.
-- [x] Bit-True Logic Simulation.
-- [x] AI Classification Model.
-- [ ] Field testing with BladeRF 2.0.
+## 📡 Analysis Results
+As shown in the graph above, the FPGA power detector significantly increases the **Signal-to-Noise Ratio (SNR)**, allowing the AI to trigger a detection (red zone) even in environments with heavy electronic interference.
 
 ---
-*Developed by yodalllexxx in Kyiv, Ukraine.*
+*Developed by yodalllexxx-arch | Kyiv, Ukraine*
